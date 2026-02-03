@@ -1,0 +1,84 @@
+✅ @Primary Annotation in Spring Boot ????
+@Primary is used when multiple beans of the same type exist in the Spring container and Spring doesn’t know which one to inject. The bean marked with @Primary becomes the default choice.
+
+🔹 Why do we need @Primary?
+If you have:
+
+@Autowired
+private PaymentService paymentService;
+And Spring finds 2 implementations of PaymentService, it throws:
+NoUniqueBeanDefinitionException
+
+To fix this, mark one bean as @Primary.
+
+🔹 Example
+Interface
+public interface PaymentService {
+    void pay();
+}
+
+Implementations
+@Component
+@Primary
+public class CreditCardPayment implements PaymentService {
+    public void pay() {
+        System.out.println("Paid using Credit Card");
+    }
+}
+
+@Component
+public class UpiPayment implements PaymentService {
+    public void pay() {
+        System.out.println("Paid using UPI");
+    }
+}
+
+Injection
+@Autowired
+private PaymentService paymentService;
+✅ Spring injects CreditCardPayment because it is marked @Primary.
+
+
+
+
+@Qualifier
+✅ @Qualifier Annotation in Spring Boot???
+
+@Qualifier is used to specify exactly which bean to inject when multiple beans of the same type exist.
+
+🔹 Why do we need @Qualifier?
+
+If Spring finds more than one bean of the same type, it throws:
+
+NoUniqueBeanDefinitionException
+
+@Qualifier solves this by telling Spring the exact bean name.
+
+🔹 Example
+Interface
+public interface PaymentService {
+    void pay();
+}
+
+Implementations
+@Component("credit")
+public class CreditCardPayment implements PaymentService {
+    public void pay() {
+        System.out.println("Paid using Credit Card");
+    }
+}
+
+@Component("upi")
+public class UpiPayment implements PaymentService {
+    public void pay() {
+        System.out.println("Paid using UPI");
+    }
+}
+
+Injection using @Qualifier
+@Autowired
+@Qualifier("upi")
+private PaymentService paymentService;
+
+
+✅ Spring injects UpiPayment.
