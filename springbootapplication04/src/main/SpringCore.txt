@@ -1,0 +1,333 @@
+✅ SPRING CORE INTERVIEW QUESTIONS
+1. What is Spring Framework?
+
+Spring is a lightweight, open-source Java framework that provides dependency injection, aspect-oriented programming, and enterprise application support to build scalable and loosely coupled applications.
+
+2. What is Dependency Injection (DI)?
+
+DI means Spring injects objects into another object instead of the class creating them itself, improving testability and loose coupling.
+
+3. What is Inversion of Control (IoC)?
+
+IoC is a principle where object creation and lifecycle are controlled by Spring container, not by the developer.
+
+4. What is a Spring Bean?
+
+A bean is an object managed by the Spring IoC container.
+
+5. What are ways to configure beans?
+
+XML Configuration
+
+Annotation-based (@Component, @Service)
+
+Java Config (@Configuration, @Bean)
+
+6. What is @Component?
+
+Marks a class as a Spring-managed bean.
+
+7. Difference between @Component, @Service, @Repository, @Controller?
+Annotation	Use
+@Component	Generic bean
+@Service	Business logic layer
+@Repository	DAO layer (adds exception translation)
+@Controller	Web controller
+8. What is @Autowired?
+
+Automatically injects a dependency by type.
+
+9. Where can @Autowired be applied?
+
+On:
+
+Fields
+
+Constructors (recommended)
+
+Setter methods
+
+10. What is @Qualifier?
+
+Used when multiple beans of the same type exist to specify which one to inject.
+
+11. What is Bean Lifecycle in Spring?
+Bean Created → Dependencies Injected → @PostConstruct → Bean Used → @PreDestroy → Bean Destroyed
+
+12. What are Bean scopes?
+Scope	Meaning
+singleton	One instance per container (default)
+prototype	New instance every request
+request	One per HTTP request
+session	One per HTTP session
+application	One per ServletContext
+13. What is @PostConstruct?
+
+Method executed after dependency injection.
+
+14. What is @PreDestroy?
+
+Method executed before bean destruction.
+
+15. What is AOP?
+
+Aspect-Oriented Programming separates cross-cutting concerns like logging, security, and transactions.
+
+16. What is Aspect, Advice, Pointcut?
+Term	Meaning
+Aspect	Class containing AOP logic
+Advice	Action taken (before, after, around)
+Pointcut	Expression defining where advice applies
+17. Difference between BeanFactory and ApplicationContext?
+BeanFactory	ApplicationContext
+Lazy loading	Eager loading
+Basic IoC	Enterprise features
+Lightweight	More powerful
+18. What is @Configuration?
+
+Indicates a class contains bean definitions.
+
+19. What is @Bean?
+
+Used inside @Configuration class to define a bean manually.
+
+20. What is @Primary?
+
+Marks a bean as default when multiple beans exist.
+
+✅ SPRING BOOT INTERVIEW QUESTIONS
+21. What is Spring Boot?
+
+Spring Boot simplifies Spring development by providing:
+
+Auto-configuration
+
+Embedded servers
+
+Starter dependencies
+
+Minimal configuration
+
+22. Difference between Spring and Spring Boot?
+Spring	Spring Boot
+Manual configuration	Auto configuration
+External server	Embedded Tomcat
+More boilerplate	Less boilerplate
+23. What is Auto-Configuration?
+
+Spring Boot automatically configures beans based on:
+
+Classpath
+
+Dependencies
+
+Properties
+
+24. What is a Starter Dependency?
+
+Pre-configured dependency bundles like:
+
+spring-boot-starter-web
+spring-boot-starter-data-jpa
+spring-boot-starter-security
+
+25. What is @SpringBootApplication?
+
+Combination of:
+
+@Configuration
+@EnableAutoConfiguration
+@ComponentScan
+
+26. What is Embedded Server?
+
+Spring Boot runs applications using built-in servers like Tomcat, Jetty, or Undertow without external deployment.
+
+27. What is application.properties / application.yml?
+
+Used for external configuration such as database, port, logging, profiles.
+
+28. What is @RestController?
+
+Combination of:
+
+@Controller + @ResponseBody
+
+
+Used to build REST APIs.
+
+29. Difference between @Controller and @RestController?
+@Controller	@RestController
+Returns views	Returns JSON/XML
+Used in MVC	Used in REST APIs
+30. What is @RequestMapping?
+
+Maps HTTP requests to controller methods.
+
+31. Difference between @GetMapping, @PostMapping?
+
+Shortcut versions of @RequestMapping for specific HTTP methods.
+
+32. What is Spring Boot DevTools?
+
+Provides auto-restart, live reload, and fast development experience.
+
+33. What is Spring Boot Actuator?
+
+Provides production-ready endpoints like:
+
+/health
+/metrics
+/info
+/beans
+
+34. What is Profile in Spring Boot?
+
+Used to load environment-specific configs like:
+
+application-dev.properties
+application-prod.properties
+
+35. What is @Value?
+
+Injects values from properties files.
+
+36. What is CommandLineRunner?
+
+Used to run code after application startup.
+
+37. What is Spring Data JPA?
+
+Simplifies database access by providing:
+
+CRUD repositories
+
+Query methods
+
+Pagination
+
+38. What is JpaRepository?
+
+Interface that provides CRUD + pagination + sorting.
+
+39. What is @Entity?
+
+Marks a class as a JPA entity mapped to a database table.
+
+40. What is @Transactional?
+
+Manages database transactions automatically.
+
+✅ SCENARIO-BASED QUESTIONS (IMPORTANT)
+41. How do you resolve multiple bean injection issue?
+
+Using:
+
+@Qualifier
+@Primary
+
+42. How do you make a REST API secure?
+
+Using:
+
+Spring Security
+
+JWT / OAuth2
+
+Method security annotations
+
+43. How does Spring Boot know which beans to configure automatically?
+
+Through classpath scanning + conditional annotations like:
+
+@ConditionalOnClass
+@ConditionalOnMissingBean
+
+44. How do you connect Spring Boot with MySQL?
+
+By adding:
+
+spring-boot-starter-data-jpa
+mysql-connector-j
+
+
+And configuring in application.properties.
+
+45. What happens when you run a Spring Boot application?
+main() → SpringApplication.run() → IoC container created →
+Auto-configurations applied → Embedded server starts →
+Beans created → Application ready
+
+✅ CODING QUESTIONS (VERY COMMON)
+46. Simple REST Controller
+@RestController
+@RequestMapping("/api")
+public class HelloController {
+
+    @GetMapping("/hello")
+    public String hello() {
+        return "Hello Spring Boot";
+    }
+}
+
+47. Autowiring using Constructor
+@Service
+public class UserService {
+
+    private final UserRepo repo;
+
+    public UserService(UserRepo repo) {
+        this.repo = repo;
+    }
+}
+
+48. Bean Using Java Config
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public Car car() {
+        return new Car();
+    }
+}
+
+✅ INTERVIEW RAPID-FIRE (1-LINERS)
+Question	Answer
+What is a Bean?	Object managed by Spring IoC
+Default scope?	Singleton
+Purpose of @Qualifier?	Resolve multiple bean conflict
+Purpose of @Primary?	Set default bean
+Embedded server?	Built-in Tomcat
+YAML advantage?	Cleaner hierarchical config
+REST vs MVC?	REST returns data, MVC returns views
+🎯 MOST ASKED FRESHER QUESTIONS (TOP 15)
+
+What is IoC and DI?
+
+What is Spring Bean?
+
+What is @Autowired?
+
+What is @Qualifier?
+
+Difference between Spring and Spring Boot?
+
+What is @SpringBootApplication?
+
+What is REST?
+
+What is @RestController?
+
+What is JPA?
+
+What is Hibernate?
+
+What is @Transactional?
+
+What is Bean lifecycle?
+
+What is AOP?
+
+What is Profile?
+
+How to connect DB in Spring Boot?
